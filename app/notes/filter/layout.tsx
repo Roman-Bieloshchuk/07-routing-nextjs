@@ -1,14 +1,16 @@
-interface LayoutProps {
+import css from "./LayoutNotes.module.css";
+
+interface FilterLayoutProps {
   children: React.ReactNode;
   sidebar: React.ReactNode;
 }
 
-export default function FilterLayout({ children, sidebar }: LayoutProps) {
+export default function FilterLayout({ children, sidebar }: FilterLayoutProps) {
   return (
-    <section>
-      <aside>{sidebar}</aside>
+    <section className={css.container}>
+      <aside className={css.sidebar}>{sidebar}</aside>
 
-      <div>{children}</div>
+      <div className={css.notesWrapper}>{children}</div>
     </section>
   );
 }

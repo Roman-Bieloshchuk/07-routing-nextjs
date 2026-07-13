@@ -9,11 +9,12 @@ export const metadata = {
   description: "Notes application",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
+interface RootLayoutProps {
   children: React.ReactNode;
-}>) {
+  modal: React.ReactNode;
+}
+
+export default function RootLayout({ children, modal }: RootLayoutProps) {
   return (
     <html lang="en">
       <body>
@@ -21,6 +22,7 @@ export default function RootLayout({
           <Header />
 
           {children}
+          {modal}
 
           <Footer />
         </TanStackProvider>

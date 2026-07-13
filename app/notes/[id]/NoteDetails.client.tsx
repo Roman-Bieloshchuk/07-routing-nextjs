@@ -37,7 +37,12 @@ export default function NoteDetailsClient() {
           <p className={css.tag}>{note.tag}</p>
           <p className={css.content}>{note.content}</p>
           <p className={css.date}>
-            {new Date(note.createdAt).toLocaleDateString()}
+            {new Intl.DateTimeFormat("uk-UA", {
+              day: "2-digit",
+              month: "2-digit",
+              year: "numeric",
+              timeZone: "UTC",
+            }).format(new Date(note.createdAt))}
           </p>
         </div>
       </div>
